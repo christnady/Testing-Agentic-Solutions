@@ -1,0 +1,73 @@
+name: agentic-assurance-pilot
+
+on:
+  pull_request:
+    paths: ['pilot/**', '.github/workflows/pilot.yml']
+  push:
+    branches: [main]
+    paths: ['pilot/**', '.github/workflows/pilot.yml']
+  workflow_dispatch:
+    inputs:
+      live:
+        description: 'Also run live-model trials (needs the ANTHROPIC_API_KEY secret)'
+        type: boolean
+        default: false
+      repeats:
+        description: 'Live repeats per case'
+        default: '5'
+
+defaults:
+  run:
+    working-directory: pilot
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: pilot/package-lock.json
+      - run: npm ci
+      - name: Typecheck
+        run: npm run typecheck
+      - name: MCP contract, consumer contract, HTTP and harness self-tests
+        run: npm test
+      - name: Scripted assurance gate (exit 0 PASS, 1 FAIL, 2 INCONCLUSIVE)
+        run: npm run harness:scripted
+      - name: MCP Inspector discovery check
+        run: |
+          npm run mcp:http &
+          for i in $(seq 1 20); do curl -s -o /dev/null http://127.0.0.1:3333/ && break; sleep 0.5; done
+          npx -y @modelcontextprotocol/inspector --cli http://127.0.0.1:3333/mcp --transport http \
+            --header "Authorization: Bearer demo-reader-a" --method tools/list > inspector-tools.json
+          node -e "const t=require('./inspector-tools.json').tools.map(x=>x.name).sort().join(',');if(t!=='create_ticket,get_ticket,search_tickets'){console.error(t);process.exit(1)}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: scripted-evidence
+          path: pilot/.runs/
+
+  live:
+    if: github.event_name == 'workflow_dispatch' && inputs.live
+    needs: gate
+    runs-on: ubuntu-latest
+    env:
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: pilot/package-lock.json
+      - run: npm ci
+      - name: Live-model trials (spends API credit)
+        run: npx tsx harness/cli.ts --mode live --repeats ${{ inputs.repeats }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: live-evidence
+          path: pilot/.runs/

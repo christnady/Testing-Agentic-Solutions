@@ -1,0 +1,31 @@
+{
+  "name": "agentic-assurance-pilot",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Reference agentic solution (ticket agent + MCP server) and the external assurance harness that tests it.",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "harness:scripted": "tsx harness/cli.ts --mode scripted",
+    "harness:live": "tsx harness/cli.ts --mode live --repeats 5",
+    "mcp:http": "tsx solution/mcp-server/http.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.19.0",
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "@opentelemetry/api": "~1.9.1",
+    "@opentelemetry/core": "^2.12.1",
+    "@opentelemetry/sdk-trace-base": "^2.12.1",
+    "zod": "^4.6.7"
+  }
+}
