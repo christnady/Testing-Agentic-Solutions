@@ -36,7 +36,7 @@ Run this from `pilot/` on the presenting machine beforehand, and again live. See
 | 5. Missing evidence is not a pass | `npx vitest run -t "INCONCLUSIVE"` | Dropped spans, an unavailable oracle, a crash or an unreachable model provider each give INCONCLUSIVE, never PASS. |
 | 6. An independent client | `npm run mcp:http`, then the Inspector `tools/list` command | A client we did not write sees the same three tools, and a reader token cannot create a ticket. |
 
-**Do not claim** that the scripted PASS shows live-model quality, or that the pilot proves benefits on a real product. Those claims are open items G01 and G02 in the [evidence register](evidence-register.md) and the Days 61–90 comparison.
+**Do not claim** that the scripted PASS shows live-model quality, or that the pilot proves benefits on a real product. Those claims are open items G01 and G02 in the [open gaps and claims](open-gaps-and-claims.md) and the Days 61–90 comparison.
 
 ## Decision to record
 

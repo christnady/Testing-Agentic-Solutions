@@ -10,7 +10,7 @@ This repository holds an enterprise reference for testing AI agents, multi-agent
 | [Test strategy](strategy/agentic-assurance-test-strategy.md) | QE, engineering, security and SRE teams | The normative strategy: dimensions, risk tiers, test levels, data, metrics and gates, tooling, and an appendix of test techniques for each agent type |
 | [Pilot playbook](pilot/playbook.md) | Pilot owners | The 90-day build → test → feed-back plan, coverage matrix, test recipes, case template and release checklist |
 | [Reference pilot](pilot/README.md) and [runbook](pilot/runbook.md) | Engineers | The runnable TypeScript solution and harness, and how to run each mode |
-| [Evidence register](pilot/evidence-register.md) | Anyone presenting a claim | Review findings and their resolution, open gaps, and the basis for each claim |
+| [Open gaps and claims](pilot/open-gaps-and-claims.md) | Anyone presenting a claim | What is still open, what may be claimed and on what basis, and what not to claim |
 | [Executive session outline](pilot/executive-deck-outline.md) and [deck](decks/agentic-assurance-6-slides.pptx) | Leadership | A six-slide proposal with presenter notes and an optional live demo |
 
 ## The framework in one paragraph
